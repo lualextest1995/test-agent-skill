@@ -32,13 +32,16 @@ description: 初始化前端頁面的三個基礎檔案（API、Vue 頁面、Rou
 ### 有 DESCRIPTION
 
 Step 1 → 產出計劃書並寫入檔案，等待確認
-Step 2 → 確認後，建立 API 檔案
-Step 3 → 建立頁面檔案
-Step 4 → 新增 Route
+Step 2 → 確認後，執行 script 建立空殼檔案
+Step 3 → 將計劃書內容注入對應檔案，並新增 Route
+Step 4 → 詢問「是否開始實作？」，等待確認
+Step 5 → 確認後，照計劃書實作
 
 ### 無 DESCRIPTION
 
-直接執行 Step 2 → Step 3 → Step 4
+Step 2 → 執行 script 建立空殼檔案
+Step 3 → 新增 Route
+（不詢問實作，直接結束）
 
 ---
 
@@ -56,7 +59,7 @@ Step 4 → 新增 Route
 - 「確認」、「ok」、「yes」、「繼續」→ 進入 Step 2
 - 修改意見 → 根據意見更新 plans/{MODULE}/{PAGE}.md 後再次停止等待確認
 
-**在收到明確確認之前，不得建立任何其他檔案。**
+**在收到明確確認之前，不得執行 script 或建立任何檔案。**
 
 計劃書格式：
 
@@ -90,11 +93,26 @@ Step 4 → 新增 Route
 
 ---
 
-## Step 2 — 建立 API 檔案
+## Step 2 — 執行建檔 script
 
-路徑：`src/apis/{MODULE}/{PAGE}.ts`
+執行：
 
-若 API_LIST 不為空：
+```bash
+bash .claude/skills/page-init/init.sh {MODULE} {PAGE}
+```
+
+script 建立：
+
+- `src/apis/{MODULE}/{PAGE}.ts`（空殼）
+- `src/views/{MODULE}/{PAGE}/index.vue`（空殼）
+
+---
+
+## Step 3 — 注入內容並新增 Route
+
+### 注入 API 內容
+
+根據 API_LIST 將 function 寫入 `src/apis/{MODULE}/{PAGE}.ts`：
 
 ```ts
 import request from "@/utils/request";
@@ -111,27 +129,9 @@ export const getList = (params: Record<string, unknown>) =>
 
 - GET 用 params，其餘用 data
 - 全部 named export
-- 若 API_LIST 為空：建立空檔案
+- 若 API_LIST 為空：保留空殼不動
 
----
-
-## Step 3 — 建立頁面檔案
-
-路徑：`src/views/{MODULE}/{PAGE}/index.vue`
-
-```vue
-<template>
-  <div></div>
-</template>
-
-<script setup lang="ts">
-// 若 Step 2 有生成 functions，在此 import
-</script>
-```
-
----
-
-## Step 4 — 新增 Route
+### 新增 Route
 
 路徑：`src/router/{MODULE}.ts`
 
@@ -150,3 +150,21 @@ export const getList = (params: Record<string, unknown>) =>
 - path 只取 PAGE，不含 MODULE
 - PAGE 轉為字首大寫的 camelCase
   例如 loginManagement → /LoginManagement
+
+---
+
+## Step 4 — 詢問是否實作（僅當有 DESCRIPTION）
+
+輸出以下訊息後**立即停止**：
+
+```
+空殼檔案已建立完成。是否開始照計劃書實作？
+回覆「確認 / ok / 繼續」開始實作，或直接關閉對話稍後再實作。
+```
+
+---
+
+## Step 5 — 實作（僅當有 DESCRIPTION 且使用者確認）
+
+根據 plans/{MODULE}/{PAGE}.md 的內容實作頁面。
+依照計劃書「適用 Skills」章節載入對應 skill，並遵照其規範執行。
