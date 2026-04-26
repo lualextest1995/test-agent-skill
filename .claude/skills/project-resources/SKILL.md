@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 ## Components
 
-(目前無)
+- `BaseTable` — 基礎表格，支援分頁、loading、空狀態｜[skill: base-table]
 
 ## Composables
 
@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 ## Utils
 
-(目前無)
+- `formatDate` — 日期格式化，原生實作｜[skill: format-date]
 
 ## Directives
 
