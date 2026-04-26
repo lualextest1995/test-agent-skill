@@ -23,7 +23,7 @@ description: 初始化前端頁面的三個基礎檔案（API、Vue 頁面、Rou
 | Method | Function 名稱                           |
 | ------ | --------------------------------------- |
 | GET    | getList / getDetail（依 path 語意判斷） |
-| POST   | create                                  |
+| POST   | create（若為匯出操作則改用 exportList） |
 | PUT    | update                                  |
 | DELETE | remove                                  |
 
@@ -31,7 +31,7 @@ description: 初始化前端頁面的三個基礎檔案（API、Vue 頁面、Rou
 
 ### 有 DESCRIPTION
 
-Step 1 → 輸出計劃書，等待確認
+Step 1 → 產出計劃書並寫入檔案，等待確認
 Step 2 → 確認後，建立 API 檔案
 Step 3 → 建立頁面檔案
 Step 4 → 新增 Route
@@ -44,9 +44,23 @@ Step 4 → 新增 Route
 
 ## Step 1 — 輸出計劃書（僅當有 DESCRIPTION）
 
-讀取 project-resources/SKILL.md，根據 DESCRIPTION 比對可復用資產。
-輸出以下結構後停止，等待使用者確認：
+依序執行以下動作：
 
+1. 讀取 .claude/skills/project-resources/SKILL.md，根據 DESCRIPTION 比對可復用資產
+2. 掃描 .claude/skills/ 目錄，列出與此頁面開發相關的 skill
+3. 將計劃書寫入 `plans/{MODULE}/{PAGE}.md`（目錄不存在則建立）
+4. 在 CLI 輸出計劃書內容後**立即停止，禁止繼續執行任何後續步驟**
+
+必須等待使用者明確回覆以下其中一種才能繼續：
+
+- 「確認」、「ok」、「yes」、「繼續」→ 進入 Step 2
+- 修改意見 → 根據意見更新 plans/{MODULE}/{PAGE}.md 後再次停止等待確認
+
+**在收到明確確認之前，不得建立任何其他檔案。**
+
+計劃書格式：
+
+```markdown
 ## 開發計劃：{MODULE}/{PAGE}
 
 ### 組件結構
@@ -66,6 +80,13 @@ Step 4 → 新增 Route
 
 - [對照 project-resources，列出適合此頁面的資產]
 - [有 skill 的標注 [skill: xxx]，沒有的只列名稱]
+
+### 適用 Skills
+
+- [掃描 .claude/skills/ 目錄，列出與此頁面開發相關的 skill]
+- 例如：vue（寫 Vue SFC 時）、pinia（用到 store 時）
+- 實作階段必須依照這些 skill 的規範執行
+```
 
 ---
 
